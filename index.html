@@ -102,7 +102,9 @@ p,h1,h2,h3,ul{margin:0}
 .hero-pic .photo{object-position:90% 50%}
 @media (min-aspect-ratio:1001/1000) and (max-aspect-ratio:3/2){.hero-pic .photo{object-position:64% 50%}.hero.light .lede{max-width:min(400px,40vw)}}
 @media (max-aspect-ratio:1/1){.hero-pic .photo{top:-18%;height:115%;object-position:50% 18%}}
+@media (max-aspect-ratio:3/4){.hero-pic .photo{top:-1%}}
 @media (max-aspect-ratio:1/1) and (max-height:780px){.hero-pic .photo{top:-24%}}
+@media (max-aspect-ratio:3/4) and (max-height:780px){.hero-pic .photo{top:-9%}}
 /* light hero: dark text on a bright photo */
 .hero.light{background:#E9ECEB;color:var(--ink)}
 .hero.light::after{background:linear-gradient(90deg,rgba(255,255,255,.72) 0%,rgba(255,255,255,.4) 32%,rgba(255,255,255,0) 52%)}
@@ -116,7 +118,7 @@ p,h1,h2,h3,ul{margin:0}
   .hero.light .lede{max-width:36ch;font-size:1rem}
   .hero.light .wrap{gap:18px;--hg:18px;padding-top:32px;padding-bottom:calc(32px + 6vh);padding-bottom:calc(32px + 6svh)}
 }
-@media (min-aspect-ratio:1001/1000){.hero.light{align-items:center}.hero.light > .wrap{transform:none;padding-top:clamp(72px,9vh,104px);padding-bottom:clamp(24px,4vh,48px)}}
+@media (min-aspect-ratio:1001/1000){.hero.light{align-items:center}.hero.light > .wrap{transform:none;padding-top:clamp(56px,6vh,80px);padding-bottom:clamp(96px,17vh,200px)}}
 .hero.light .btn.ghost{color:var(--ink);border-color:rgba(11,26,28,.5)}
 .hero.light .btn.ghost:hover{border-color:var(--ink)}
 .top{color:var(--ink)}
@@ -928,7 +930,6 @@ p,h1,h2,h3,ul{margin:0}
 <header class="top" data-sec="Header" data-sid="header">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Canopy home"><img class="logo-img" src="canopy-logo-black.svg" alt="Canopy" width="123" height="38"></a>
-    <a class="btn" href="https://dev.canopy.roam-electric.com/pricing#lead-request-form" data-k="nav.cta" data-l="Header button" data-hk="link.demo" data-hl="Book a demo button (all)">Book a demo</a>
   </div>
 </header>
 
@@ -943,7 +944,8 @@ p,h1,h2,h3,ul{margin:0}
     <div class="wrap">
       <h1 id="hero-title" class="h-hero" data-k="hero.title.v2" data-l="Headline">Superintelligence for all vehicles.</h1>
       <div class="btns">
-        <a class="btn" href="https://dev.canopy.roam-electric.com/pricing#lead-request-form" data-k="hero.cta1" data-l="Main button" data-hk="link.demo">Book a demo</a>
+        <a class="btn" href="https://dev.canopy.roam-electric.com/pricing#lead-request-form" data-k="hero.cta1" data-l="Main button" data-hk="link.demo" data-hl="Book a demo button (all)">Book a demo</a>
+        <a class="btn ghost" href="#rover" data-k="hero.cta2" data-l="Second button">Meet Rover</a>
       </div>
     </div>
   </section>
