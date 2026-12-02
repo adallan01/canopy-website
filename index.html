@@ -1836,7 +1836,7 @@ p,h1,h2,h3,ul{margin:0}
     function at(ms,fn){timers.push(setTimeout(fn,ms))}
     function cycle(first){
       s.classList.remove('q1','q2','q3');            /* the previous round clears away */
-      var lead=first?1500:900;                       /* the first round waits for the window to settle */
+      var lead=first?250:900;                        /* the first round starts almost at once */
       at(lead,function(){s.classList.add('q1')});    /* the question arrives */
       at(lead+550,function(){s.classList.add('q2')}); /* Rover thinks, briefly */
       at(lead+1550,function(){s.classList.add('q3')});/* Rover answers */
@@ -1848,7 +1848,7 @@ p,h1,h2,h3,ul{margin:0}
       running=on;
       if(on){s.classList.add('in');cycle(!played);played=true}
       else{stop();s.classList.remove('q1','q2','q3')}
-    },{threshold:.25});
+    },{threshold:0,rootMargin:'0px 0px -12% 0px'});
     io.observe(s);
     window.addEventListener('pagehide',function(){running=false;stop()});
   })();
