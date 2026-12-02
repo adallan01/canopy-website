@@ -97,6 +97,7 @@ p,h1,h2,h3,ul{margin:0}
 .shot::before{content:"Photo · ";color:var(--teal)}
 
 .hero{min-height:clamp(600px,90vh,960px)}
+@media (min-aspect-ratio:1001/1000){.hero.light{min-height:100vh;min-height:100svh}}
 .bleed.has-upload > .hero-pic{display:none}
 .hero-pic .photo{object-position:90% 50%}
 @media (min-aspect-ratio:1001/1000) and (max-aspect-ratio:3/2){.hero-pic .photo{object-position:64% 50%}.hero.light .lede{max-width:min(400px,40vw)}}
