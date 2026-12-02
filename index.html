@@ -100,7 +100,7 @@ p,h1,h2,h3,ul{margin:0}
 .bleed.has-upload > .hero-pic{display:none}
 .hero-pic .photo{object-position:90% 50%}
 @media (min-aspect-ratio:1001/1000) and (max-aspect-ratio:3/2){.hero-pic .photo{object-position:64% 50%}.hero.light .lede{max-width:min(400px,40vw)}}
-@media (max-aspect-ratio:1/1){.hero-pic .photo{top:-18%;height:115%;object-position:50% 50%}}
+@media (max-aspect-ratio:1/1){.hero-pic .photo{top:-18%;height:115%;object-position:50% 18%}}
 @media (max-aspect-ratio:1/1) and (max-height:780px){.hero-pic .photo{top:-24%}}
 /* light hero: dark text on a bright photo */
 .hero.light{background:#E9ECEB;color:var(--ink)}
@@ -943,8 +943,8 @@ p,h1,h2,h3,ul{margin:0}
   <section class="bleed hero light has-media" data-sec="Hero" data-sid="hero" data-slot="hero" data-slot-l="Hero background" data-default-media="images/hero-desktop.webp" aria-labelledby="hero-title">
     <canvas data-seed="1931" aria-hidden="true"></canvas>
     <picture class="hero-pic">
-      <source media="(max-aspect-ratio: 1/1)" srcset="images/hero-mobile.webp?v=5">
-      <img class="photo" src="images/hero-desktop.webp?v=5" alt="The black Explorer device floating above a bright, reflective white surface with soft arcs of light behind it" width="3200" height="1412" fetchpriority="high">
+      <source media="(max-aspect-ratio: 1/1)" srcset="images/hero-mobile.webp?v=7">
+      <img class="photo" src="images/hero-desktop.webp?v=6" srcset="images/hero-desktop-1400.webp?v=6 1400w, images/hero-desktop.webp?v=6 2072w" sizes="100vw" alt="A MacBook Pro showing the Canopy dashboard with the Rover AI assistant open, set against soft white and teal waves of light" width="2072" height="941" fetchpriority="high">
     </picture>
     <div class="wrap">
       <p class="label" data-k="hero.label" data-l="Small label">Fleet intelligence platform</p>
