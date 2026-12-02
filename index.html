@@ -188,7 +188,7 @@ p,h1,h2,h3,ul{margin:0}
 @media (min-width:861px){
   .stats-band.nb-live{min-height:100vh;min-height:100svh}
   .stats-band.nb-live .nb-seq{grid-column:1 / -1}
-  .stats-band.nb-live .stats-col{align-self:center}
+  .stats-band.nb-live .stats-col{align-self:center;transform:translateY(-8vh)}
   .stats-band.nb-live{height:100vh;height:100svh;min-height:0}
   .stats-band.nb-live .stats-col{padding-block:clamp(20px,4vh,72px)}
   .stats-band.nb-live .stat{padding:clamp(14px,3vh,52px) 0 clamp(10px,1.6vh,24px)}
@@ -1066,11 +1066,13 @@ p,h1,h2,h3,ul{margin:0}
        drawn shifted so that centre stays in the middle of the canvas. The backdrop is painted once, taller than
        the canvas, into its own buffer, and copied in at the matching offset -- one plain blit per frame. */
     var CY=[676, 676, 676, 676, 676, 676, 676, 676, 675, 674, 674, 672, 670, 668, 667, 664, 662, 659, 656, 653, 648, 645, 641, 636, 628, 623, 618, 612, 606, 598, 594, 588, 584, 578, 573, 568, 560, 556, 551, 547, 542, 538, 534, 529, 525, 520, 516, 512, 506, 503, 500, 498, 494, 492, 488, 482, 476, 472, 470, 469, 467, 466, 465, 464, 462, 462, 462, 461, 460, 460, 460, 460, 460];
-    var bb=document.createElement('canvas'),bc=bb.getContext('2d',{alpha:false}),M=0,lastOff=null;
+    /* LIFT: the closed device sits higher (13% of the height) so there is no empty band under the hero; the lift
+       eases off as it opens, so the opened device is centred again */
+    var LIFT=.13,bb=document.createElement('canvas'),bc=bb.getContext('2d',{alpha:false}),M=0,lastOff=null;
     function edge(t,im,sx,sy,sw,sh,dx,dy,dw,dh,horiz){var n=24;eb.width=horiz?n:1;eb.height=horiz?1:n;ex.imageSmoothingEnabled=true;ex.imageSmoothingQuality='high';
       ex.drawImage(im,sx,sy,sw,sh,0,0,eb.width,eb.height);t.drawImage(eb,0,0,eb.width,eb.height,dx,dy,dw,dh)}
     function backdrop(){var g=geo,bp=set.bg,k=g.dw/set.W,B=set.B;
-      M=set===SETS.d?Math.ceil(Math.max.apply(null,CY.map(function(c){return Math.abs(c-set.H/2)}))*k)+2:0;
+      M=set===SETS.d?Math.ceil(Math.max.apply(null,CY.map(function(c){return Math.abs(c-set.H/2)}))*k+LIFT*ch)+2:0;
       var H2=ch+2*M,y0=g.dy+M;bb.width=cw;bb.height=H2;bc.fillStyle=BG;bc.fillRect(0,0,cw,H2);
       if(bp&&bp.ok){var P=bp.img,PW=P.naturalWidth,PH=P.naturalHeight;bc.imageSmoothingEnabled=true;bc.imageSmoothingQuality='high';
         if(y0>0)edge(bc,P,0,0,PW,2,g.dx,0,g.dw,y0+1,true);
@@ -1083,7 +1085,7 @@ p,h1,h2,h3,ul{margin:0}
       ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='low'}
     function nearest(i){if(frames[i]&&frames[i].ok)return i;for(var k=1;k<N;k++){if(i-k>=0&&frames[i-k]&&frames[i-k].ok)return i-k;if(i+k<N&&frames[i+k]&&frames[i+k].ok)return i+k}return -1}
     function draw(){raf=0;if(!set)return;var j=nearest(frameAt(p));if(j<0||j===shown)return;if(!geo){layout();backdrop()}
-      var b=geo.b,off=set===SETS.d&&CY[j]!=null?Math.round((CY[j]-set.H/2)*geo.k):0;
+      var b=geo.b,off=set===SETS.d&&CY[j]!=null?Math.round((CY[j]-set.H/2)*geo.k+LIFT*ch*(1-j/(N-1))):0;
       /* the backdrop only needs copying again when the view has moved */
       if(off!==lastOff){ctx.drawImage(bb,0,off+M,cw,ch,0,0,cw,ch);lastOff=off}
       ctx.drawImage(frames[j].img,b[0],b[1]-off,b[2],b[3]);shown=j}
