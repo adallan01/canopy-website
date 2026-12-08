@@ -100,6 +100,12 @@ p,h1,h2,h3,ul{margin:0}
 @media (min-aspect-ratio:1001/1000){.hero.light{min-height:100vh;min-height:100svh}}
 .bleed.has-upload > .hero-pic{display:none}
 .hero-pic .photo{object-position:90% 50%}
+/* squarer landscape screens (iPad landscape, 4:3 / 3:2 laptops): the laptop is wider than the space beside the
+   headline, so the image is sized from the width, sits bottom-right, and fades into matching sky at its top edge */
+@media (min-aspect-ratio:1001/1000) and (max-aspect-ratio:3/2){
+  section.hero.light{background:linear-gradient(180deg,#F1F3F8 0%,#EDF2F8 100%)}
+  .hero-pic .photo{inset:auto;top:auto;left:auto;right:-2.2vw;bottom:0;width:115vw;height:calc(115vw * 1272 / 2800);max-width:none;object-position:50% 50%!important;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 16%);mask-image:linear-gradient(180deg,transparent 0,#000 16%)}
+}
 @media (min-aspect-ratio:1001/1000) and (max-aspect-ratio:3/2){.hero-pic .photo{object-position:64% 50%}.hero.light .lede{max-width:min(400px,40vw)}}
 @media (max-aspect-ratio:1/1){.hero-pic .photo{top:-18%;height:115%;object-position:50% 18%}}
 @media (max-aspect-ratio:3/4){.hero-pic .photo{top:-1%}}
@@ -952,11 +958,11 @@ p,h1,h2,h3,ul{margin:0}
 
 <main id="top">
 
-  <section class="bleed hero light has-media" data-sec="Hero" data-sid="hero" data-slot="hero" data-slot-l="Hero background" data-default-media="images/hero-desktop.webp" aria-labelledby="hero-title">
+  <section class="bleed hero light has-media" data-sec="Hero" data-sid="hero" data-slot="hero" data-slot-l="Hero background" data-default-media="images/hero-desktop-v2.webp" aria-labelledby="hero-title">
     <canvas data-seed="1931" aria-hidden="true"></canvas>
     <picture class="hero-pic">
-      <source media="(max-aspect-ratio: 1/1)" srcset="images/hero-mobile.webp?v=7">
-      <img class="photo" src="images/hero-desktop.webp?v=6" srcset="images/hero-desktop-1400.webp?v=6 1400w, images/hero-desktop.webp?v=6 2072w" sizes="100vw" alt="A MacBook Pro showing the Canopy dashboard with the Rover AI assistant open, set against soft white and teal waves of light" width="2072" height="941" fetchpriority="high">
+      <source media="(max-aspect-ratio: 1/1)" srcset="images/hero-mobile-v2.webp?v=1">
+      <img class="photo" src="images/hero-desktop-v2.webp?v=1" srcset="images/hero-desktop-v2-1400.webp?v=1 1400w, images/hero-desktop-v2.webp?v=1 2800w" sizes="100vw" alt="A MacBook Pro showing the Canopy dashboard with the Rover AI assistant open, set against soft white and teal waves of light" width="2800" height="1272" fetchpriority="high">
     </picture>
     <div class="wrap">
       <h1 id="hero-title" class="h-hero" data-k="hero.title.v2" data-l="Headline">Superintelligence for all vehicles.</h1>
