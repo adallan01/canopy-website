@@ -8,6 +8,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Canopy</title>
 <meta name="description" content="Canopy connects electric motorcycles, scooters, three-wheelers and small cars, so the people who finance, run and build them can see every vehicle and every battery in one place.">
+<link rel="preload" as="image" fetchpriority="high" media="(min-aspect-ratio: 1001/1000)" href="images/hero-desktop-v2.webp?v=1" imagesrcset="images/hero-desktop-v2-1400.webp?v=1 1400w, images/hero-desktop-v2.webp?v=1 2800w" imagesizes="100vw">
+<link rel="preload" as="image" fetchpriority="high" media="(max-aspect-ratio: 1/1)" href="images/hero-mobile-v2.webp?v=1" imagesrcset="images/hero-mobile-v2-960.webp?v=1 960w, images/hero-mobile-v2.webp?v=1 1440w" imagesizes="112vw">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/montserrat-800.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/montserrat-400.woff2">
 <style>
@@ -961,7 +963,7 @@ p,h1,h2,h3,ul{margin:0}
   <section class="bleed hero light has-media" data-sec="Hero" data-sid="hero" data-slot="hero" data-slot-l="Hero background" data-default-media="images/hero-desktop-v2.webp" aria-labelledby="hero-title">
     <canvas data-seed="1931" aria-hidden="true"></canvas>
     <picture class="hero-pic">
-      <source media="(max-aspect-ratio: 1/1)" srcset="images/hero-mobile-v2.webp?v=1">
+      <source media="(max-aspect-ratio: 1/1)" srcset="images/hero-mobile-v2-960.webp?v=1 960w, images/hero-mobile-v2.webp?v=1 1440w" sizes="112vw">
       <img class="photo" src="images/hero-desktop-v2.webp?v=1" srcset="images/hero-desktop-v2-1400.webp?v=1 1400w, images/hero-desktop-v2.webp?v=1 2800w" sizes="100vw" alt="A MacBook Pro showing the Canopy dashboard with the Rover AI assistant open, set against soft white and teal waves of light" width="2800" height="1272" fetchpriority="high">
     </picture>
     <div class="wrap">
@@ -978,7 +980,7 @@ p,h1,h2,h3,ul{margin:0}
   <!-- Numbers: the Explorer explode sequence (images/explorer-seq/, 145 frames) plays behind the stats; GSAP ScrollTrigger pins the
        section and maps scroll position to frame. -->
   <section id="numbers" class="stats-band has-media" data-sec="Numbers" data-sid="numbers" data-slot="numbers" data-slot-l="Numbers image" data-default-media="images/numbers.webp" aria-label="Canopy in numbers">
-    <picture class="default-pic"><source media="(max-width:860px)" srcset="images/numbers-mobile.webp?v=5"><img class="photo" src="images/numbers.webp?v=11" alt="An exploded view of the Explorer device in light grey: lid, circuit board with connector, backup battery and base" width="2400" height="1342" loading="lazy" decoding="async"></picture>
+    <picture class="default-pic"><source media="(max-width:860px)" srcset="images/numbers-mobile.webp?v=5"><img class="photo" src="images/numbers.webp?v=11" alt="An exploded view of the Explorer device in light grey: lid, circuit board with connector, backup battery and base" width="2400" height="1342" loading="lazy" decoding="async" fetchpriority="low"></picture>
     <div class="nb-seq" aria-hidden="true"><canvas class="nb-canvas"></canvas></div>
     <div class="stats-col">
       <dl class="stats-list">
@@ -1127,9 +1129,12 @@ p,h1,h2,h3,ul{margin:0}
     /* The coarse pass starts as soon as the section is a screen or so away -- every frame is requested at low
        priority, so the browser already schedules them behind anything the first screen needs. The in-between
        frames follow once the section is really arriving. */
-    var go=function(){if(!started)queue()};
+    /* ...but never before the hero picture has arrived: the first screen always wins the network. */
+    var heroImg=document.querySelector('.hero-pic .photo'),heroOk=!heroImg||heroImg.complete,waiting=false;
+    function whenHero(fn){if(heroOk)return fn();if(waiting)return;waiting=true;var t=setTimeout(done,2500);function done(){clearTimeout(t);heroOk=true;fn()}heroImg.addEventListener('load',done,{once:true});heroImg.addEventListener('error',done,{once:true})}
+    var go=function(){whenHero(function(){if(!started)queue()})};
     new IntersectionObserver(function(es){if(es[0].isIntersecting)go()},{rootMargin:'120% 0px'}).observe(sec);
-    new IntersectionObserver(function(es){if(es[0].isIntersecting){go();fill()}},{rootMargin:'40% 0px'}).observe(sec);
+    new IntersectionObserver(function(es){if(es[0].isIntersecting){go();whenHero(fill)}},{rootMargin:'40% 0px'}).observe(sec);
     function setP(v){v=Math.max(0,Math.min(1,v));if(v===p)return;p=v;near();req()}
     var onMQ=function(){pick();size();req()};if(mqM.addEventListener)mqM.addEventListener('change',onMQ);else if(mqM.addListener)mqM.addListener(onMQ);
     window.addEventListener('resize',function(){size();req()});
@@ -1162,7 +1167,7 @@ p,h1,h2,h3,ul{margin:0}
 
   <section id="why" class="bleed band light has-media" data-sec="Why it matters" data-sid="why" data-slot="why" data-slot-l="Section background" data-default-media="images/why-it-matters.webp" aria-labelledby="why-title">
     <canvas data-seed="2207" aria-hidden="true"></canvas>
-    <picture class="default-pic"><source media="(max-width:1023px)" srcset="images/why-mobile-v2.webp?v=1"><img class="photo" src="images/why-it-matters.webp?v=15" srcset="images/why-it-matters-1280.webp?v=15 1280w, images/why-it-matters.webp?v=15 2058w" sizes="100vw" alt="The Canopy vehicles screen, with fleet totals and a vehicle list, and the Rover AI assistant open beside it" width="2058" height="980" decoding="async"></picture>
+    <picture class="default-pic"><source media="(max-width:1023px)" srcset="images/why-mobile-v2.webp?v=1"><img class="photo" src="images/why-it-matters.webp?v=15" srcset="images/why-it-matters-1280.webp?v=15 1280w, images/why-it-matters.webp?v=15 2058w" sizes="100vw" alt="The Canopy vehicles screen, with fleet totals and a vehicle list, and the Rover AI assistant open beside it" width="2058" height="980" decoding="async" fetchpriority="low"></picture>
     <div class="wrap">
       <p class="label" data-k="why.label" data-l="Small label">01 The problem</p>
       <h2 id="why-title" class="h-sec" data-k="why.title" data-l="Headline">Limited asset control. Higher risk.</h2>
