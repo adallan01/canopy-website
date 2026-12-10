@@ -102,12 +102,16 @@ p,h1,h2,h3,ul{margin:0}
 @media (min-aspect-ratio:1001/1000){.hero.light{min-height:100vh;min-height:100svh}}
 .bleed.has-upload > .hero-pic{display:none}
 .hero-pic .photo{object-position:90% 50%}
-/* landscape screens up to 19:10 (iPad landscape, 4:3, 3:2, 16:10 and 16:9 laptops and monitors): cropping the picture
-   to fill the height made the laptop run under the headline on 16:10 screens, so the image is sized from the width, sits bottom-right, and fades into matching sky at its top edge */
-@media (min-aspect-ratio:1001/1000) and (max-aspect-ratio:19/10){
-  section.hero.light{background:linear-gradient(180deg,#F1F3F8 0%,#EDF2F8 100%)}
-  .hero-pic .photo{inset:auto;top:auto;left:auto;right:-2.2vw;bottom:0;width:115vw;height:calc(115vw * 1272 / 2800);max-width:none;object-position:50% 50%!important;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 16%);mask-image:linear-gradient(180deg,transparent 0,#000 16%)}
+/* every landscape screen: the picture is sized from the width and sits bottom-right, its laptop ending at the
+   content column's right edge (under the Book a demo button), so wide screens stay balanced instead of pushing the
+   laptop to the far edge. --W caps the size by width, by the space beside the headline and by height; the text block
+   moves down to line up with the laptop screen's centre. */
+@media (min-aspect-ratio:1001/1000){
+  section.hero.light{background:linear-gradient(180deg,#F0F3FB 0%,#E9EFF7 100%);--W:min(115vw,1600px,200vh);--R:min(97vw,calc(50vw + 656px))}
+  .hero-pic .photo{inset:auto;top:auto;left:auto;bottom:0;width:var(--W);height:calc(var(--W) * 1272 / 2800);right:calc(100vw - var(--R) - .045 * var(--W));max-width:none;object-position:50% 50%!important;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 16%),linear-gradient(90deg,transparent 0,#000 12%,#000 96.5%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent 0,#000 16%),linear-gradient(90deg,transparent 0,#000 12%,#000 96.5%,transparent 100%);mask-composite:intersect}
+  section.hero.light > .wrap{transform:translateY(clamp(0px,calc(50vh - .245 * var(--W)),40vh))}
 }
+
 @media (min-aspect-ratio:1001/1000) and (max-aspect-ratio:3/2){.hero-pic .photo{object-position:64% 50%}.hero.light .lede{max-width:min(400px,40vw)}}
 @media (max-aspect-ratio:1/1){.hero-pic .photo{top:-18%;height:115%;object-position:50% 18%}}
 @media (max-aspect-ratio:3/4){.hero-pic .photo{top:-1%}}
