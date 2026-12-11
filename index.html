@@ -1068,10 +1068,15 @@ p,h1,h2,h3,ul{margin:0}
     function pick(){var s=mqM.matches?SETS.m:SETS.d;if(set===s)return;set=s;frames=new Array(N);shown=-1;
       if(!s.bg){var bi=new Image();s.bg={img:bi,ok:false};bi.decoding='async';
         bi.onload=function(){s.bg.ok=true;geo=null;shown=-1;req()};bi.src='images/explorer-seq/'+s.dir+'/bg.webp?v=2'}
-      load(0,function(){sec.classList.add('nb-ready');req()});if(started)queue()}
-    /* backing store capped at ~2.2 megapixels: the frames only carry about 1.2x the device's on-screen size, so
-       past that a bigger canvas adds no detail, only fill time. A phone keeps 2x; a 1440px desktop gets ~1.3x. */
-    function size(){var r=cv.getBoundingClientRect(),cap=Math.sqrt(2.2e6/Math.max(1,r.width*r.height));
+      load(0,function(){sec.classList.add('nb-ready');req();rest(s,0,'rest-closed')});if(started)queue()}
+    /* the two resting states (closed, fully opened) are where the eye stops, so each has a sharpened still at twice
+       the frame resolution, drawn in place of the plain frame whenever the scroll sits there */
+    function rest(s,i,name){s.rest=s.rest||{};if(s.rest[i])return;var im=new Image(),o={img:im,ok:false};s.rest[i]=o;im.decoding='async';try{im.fetchPriority='low'}catch(_){}
+      im.onload=function(){(im.decode?im.decode():Promise.resolve()).catch(function(){}).then(function(){o.ok=true;if(s===set){shown=-1;req()}})};
+      im.src='images/explorer-seq/'+s.dir+'/'+name+'.webp?v=1'}
+    /* backing store capped at ~4.2 megapixels (2x on a 1440px laptop): the resting stills carry twice the frame
+       resolution, so sharp screens now show that detail. */
+    function size(){var r=cv.getBoundingClientRect(),cap=Math.sqrt(4.2e6/Math.max(1,r.width*r.height));
       dpr=Math.max(1,Math.min(window.devicePixelRatio||1,2,cap));cw=Math.max(1,Math.round(r.width*dpr));ch=Math.max(1,Math.round(r.height*dpr));
       if(cv.width!==cw||cv.height!==ch){cv.width=cw;cv.height=ch}geo=null;shown=-1}
     function layout(){var W=set.W,H=set.H,k,dw,dh,dx,dy,span=set.x1-set.x0,mid=(set.x0+set.x1)/2;
@@ -1111,7 +1116,9 @@ p,h1,h2,h3,ul{margin:0}
       var b=geo.b,off=set===SETS.d&&CY[j]!=null?Math.round((CY[j]-set.H/2)*geo.k+LIFT*ch*(1-j/(N-1))):Math.round(LIFT_M*ch*(1-j/(N-1)));
       /* the backdrop only needs copying again when the view has moved */
       if(off!==lastOff){ctx.drawImage(bb,0,off+M,cw,ch,0,0,cw,ch);lastOff=off}
-      ctx.drawImage(frames[j].img,b[0],b[1]-off,b[2],b[3]);shown=j}
+      var rs=set.rest&&set.rest[j];
+      if(rs&&rs.ok){ctx.imageSmoothingQuality='high';ctx.drawImage(rs.img,b[0],b[1]-off,b[2],b[3]);ctx.imageSmoothingQuality='low'}
+      else ctx.drawImage(frames[j].img,b[0],b[1]-off,b[2],b[3]);shown=j}
     function req(){if(!raf)raf=requestAnimationFrame(draw)}
     function load(i,cb){if(frames[i])return cb&&cb();var s=set,im=new Image(),o={img:im,ok:false};frames[i]=o;im.decoding='async';try{im.fetchPriority='low'}catch(_){}
       if(i===0)im.fetchPriority='high';
@@ -1126,7 +1133,7 @@ p,h1,h2,h3,ul{margin:0}
     function run(list,done){var q=0,active=0,s=set;function next(){if(s!==set)return;
       while(active<6&&q<list.length){var i=list[q++];if(frames[i])continue;active++;load(i,function(){active--;next()})}
       if(!active&&q>=list.length&&done)done()}next()}
-    function queue(){started=true;run(order([8,4]),function(){if(fine)run(order([2,1]))})}
+    function queue(){started=true;var s=set;run(order([8,4]),function(){rest(s,N-1,'rest-open');if(fine)run(order([2,1]))})}
     function fill(){if(fine)return;fine=true;if(started)run(order([2,1]))}
     function near(){if(!frames)return;var c=frameAt(p);for(var k=-3;k<=3;k++){var i=c+k;if(i>=0&&i<N&&!frames[i])load(i)}}
     pick();size();
